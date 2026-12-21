@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "author": "Snehitha",
+  "editor": "wokwi",
+
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 300,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-potentiometer",
+      "id": "voltage",
+      "top": -120,
+      "left": 0,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "current",
+      "top": 100,
+      "left": 0,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -150,
+      "left": 550,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay",
+      "top": 100,
+      "left": 550,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "plugin",
+      "top": 300,
+      "left": 50,
+      "attrs": {
+        "color": "green",
+        "label": "BAY 1 PLUG IN"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "plugout",
+      "top": 300,
+      "left": 250,
+      "attrs": {
+        "color": "red",
+        "label": "BAY 1 PLUG OUT"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 300,
+      "left": 450,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow",
+      "top": 380,
+      "left": 450,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 460,
+      "left": 450,
+      "attrs": {
+        "color": "red"
+      }
+    },
+
+    {
+      "type": "wokwi-potentiometer",
+      "id": "voltage2",
+      "top": -120,
+      "left": 800,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "current2",
+      "top": 100,
+      "left": 800,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht2",
+      "top": -150,
+      "left": 1100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay2",
+      "top": 100,
+      "left": 1100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "plugin2",
+      "top": 300,
+      "left": 750,
+      "attrs": {
+        "color": "green",
+        "label": "BAY 2 PLUG IN"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "plugout2",
+      "top": 300,
+      "left": 950,
+      "attrs": {
+        "color": "red",
+        "label": "BAY 2 PLUG OUT"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen2",
+      "top": 300,
+      "left": 1150,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledYellow2",
+      "top": 380,
+      "left": 1150,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed2",
+      "top": 460,
+      "left": 1150,
+      "attrs": {
+        "color": "red"
+      }
+    }
+  ],
+
+  "connections": [
+    ["voltage:VCC", "esp:5V", "red", []],
+    ["voltage:GND", "esp:GND.1", "black", []],
+    ["voltage:SIG", "esp:D34", "green", []],
+
+    ["current:VCC", "esp:5V", "red", []],
+    ["current:GND", "esp:GND.1", "black", []],
+    ["current:SIG", "esp:D35", "green", []],
+
+    ["dht:VCC", "esp:3V3", "red", []],
+    ["dht:GND", "esp:GND.1", "black", []],
+    ["dht:SDA", "esp:D15", "green", []],
+
+    ["relay:VCC", "esp:5V", "red", []],
+    ["relay:GND", "esp:GND.1", "black", []],
+    ["relay:IN", "esp:D26", "blue", []],
+
+    ["plugin:1.l", "esp:3V3", "red", []],
+    ["plugin:2.r", "esp:D32", "green", []],
+
+    ["plugout:1.l", "esp:3V3", "red", []],
+    ["plugout:2.r", "esp:D33", "green", []],
+
+    ["ledGreen:A", "esp:D18", "green", []],
+    ["ledGreen:C", "esp:GND.1", "black", []],
+
+    ["ledYellow:A", "esp:D19", "yellow", []],
+    ["ledYellow:C", "esp:GND.1", "black", []],
+
+    ["ledRed:A", "esp:D21", "red", []],
+    ["ledRed:C", "esp:GND.1", "black", []],
+
+    ["voltage2:VCC", "esp:5V", "red", []],
+    ["voltage2:GND", "esp:GND.1", "black", []],
+    ["voltage2:SIG", "esp:D36", "green", []],
+
+    ["current2:VCC", "esp:5V", "red", []],
+    ["current2:GND", "esp:GND.1", "black", []],
+    ["current2:SIG", "esp:D39", "green", []],
+
+    ["dht2:VCC", "esp:3V3", "red", []],
+    ["dht2:GND", "esp:GND.1", "black", []],
+    ["dht2:SDA", "esp:D4", "green", []],
+
+    ["relay2:VCC", "esp:5V", "red", []],
+    ["relay2:GND", "esp:GND.1", "black", []],
+    ["relay2:IN", "esp:D27", "blue", []],
+
+    ["plugin2:1.l", "esp:3V3", "red", []],
+    ["plugin2:2.r", "esp:D14", "green", []],
+
+    ["plugout2:1.l", "esp:3V3", "red", []],
+    ["plugout2:2.r", "esp:D13", "green", []],
+
+    ["ledGreen2:A", "esp:D22", "green", []],
+    ["ledGreen2:C", "esp:GND.1", "black", []],
+
+    ["ledYellow2:A", "esp:D23", "yellow", []],
+    ["ledYellow2:C", "esp:GND.1", "black", []],
+
+    ["ledRed2:A", "esp:D25", "red", []],
+    ["ledRed2:C", "esp:GND.1", "black", []]
+  ],
+
+  "serialMonitor": {
+    "display": "always"
+  }
+}
