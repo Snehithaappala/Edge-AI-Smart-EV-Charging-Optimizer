@@ -78,6 +78,13 @@ The training dataset contains features such as:
 
 The trained model identifies LOW and HIGH arrival-demand classes. The embedded implementation uses decision rules derived from the model.
 
+The embedded implementation maps the predicted classes to indicative values for optimization logic:
+
+- LOW: 0.25
+- HIGH: 0.75
+
+These values are placeholders and are not calibrated probability estimates.
+
 ## Charging Optimization Conditions
 
 The prototype uses the following main conditions:
@@ -108,25 +115,41 @@ The ThingsBoard dashboard displays:
 
 ## Project Structure
 
+```text
 Edge-AI-Smart-EV-Charging-Optimizer/
 │
 ├── ai/
 │   └── train_model.py
 │
+├── include/
+│   └── README
+│
+├── lib/
+│   └── README
+│
 ├── src/
 │   └── main.cpp
 │
+├── test/
+│   └── README
+│
 ├── .gitignore
+├── README.md
 ├── diagram.json
 ├── platformio.ini
-├── wokwi.toml
-└── README.md
+└── wokwi.toml
+```
 
 ## Simulation and Implementation
 
 The ESP32-based prototype is developed using PlatformIO and simulated using Wokwi. MQTT telemetry is transmitted to ThingsBoard for cloud-based monitoring.
 
-The prototype has been tested for normal charging, peak-hour deferral, local overcurrent, and total station overload scenarios.
+The prototype has been tested for the following scenarios:
+
+1. **Normal Charging:** Both charging bays operate within the station power limit.
+2. **Peak-Hour Deferral:** Charging allocation for an available bay is deferred when the peak-hour and low-demand conditions are satisfied.
+3. **Local Overcurrent:** The system detects current exceeding the configured 30 A threshold and generates a THROTTLE decision.
+4. **Station Overload:** The system detects total station power exceeding the configured 5000 W limit and generates a THROTTLE decision.
 
 ## Future Enhancements
 
